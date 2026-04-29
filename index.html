@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Vision IoT | RAMAC™ Sensors · Sigfox 0G · A-Eye Platform</title>
+  <meta name="description" content="Smart Vision IoT deploys RAMAC™ sensors on the Sigfox 0G network for industrial monitoring. Construction, agriculture, asset tracking — making the invisible visible.">
+  <meta name="keywords" content="Smart Vision IoT, RAMAC sensors, Sigfox 0G, A-Eye, IoT South Africa, industrial monitoring, asset tracking, Pretoria">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ============================================================
+       SMART VISION IoT — SUBDOMAIN SITE
+       iot.smart-vision.co.za
+       ============================================================ */
+
+    :root {
+      --iot:       #00C8C8;
+      --iot-dk:    #008C8C;
+      --navy:      #1A2F4E;
+      --sv-blue:   #1E9AD6;
+      --sv-red:    #C0392B;
+      --bg:        #060F1A;
+      --bg-surf:   #0C1824;
+      --bg-card:   #0F2030;
+      --bg-card2:  #132638;
+      --txt:       #DCE8F0;
+      --txt-muted: #7A9AB0;
+      --border:    rgba(0,200,200,0.18);
+      --glow:      rgba(0,200,200,0.12);
+      --radius:    10px;
+      --tr:        0.3s ease;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1,h2,h3,h4,h5 {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(0,200,200,0.35); border-radius: 3px; }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* ── UTILITY ── */
+    .label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--iot);
+    }
+    .section-heading { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 5rem 0; }
+    .section-alt { background: var(--bg-surf); }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color var(--tr), box-shadow var(--tr), transform var(--tr);
+    }
+    .card:hover {
+      border-color: var(--iot);
+      box-shadow: 0 0 28px var(--glow);
+      transform: translateY(-3px);
+    }
+
+    /* ── GRID SCAN LINES (hero decoration) ── */
+    .scanlines {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        0deg, transparent, transparent 2px,
+        rgba(0,200,200,0.025) 2px, rgba(0,200,200,0.025) 4px
+      );
+      pointer-events: none;
+    }
+
+    /* ── NAVIGATION ── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.4s ease;
+    }
+    #nav.scrolled {
+      background: rgba(6,15,26,0.96);
+      backdrop-filter: blur(14px);
+      padding: 0.6rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { height: 38px; width: auto; }
+    .nav-links { display: flex; align-items: center; gap: 1.8rem; }
+    .nav-links a {
+      color: var(--txt-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color var(--tr);
+    }
+    .nav-links a:hover { color: var(--iot); }
+    .nav-back {
+      color: rgba(122,154,176,0.7) !important;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem !important;
+      letter-spacing: 0.05em;
+    }
+    .nav-back:hover { color: var(--iot) !important; }
+    .nav-cta {
+      background: var(--iot);
+      color: #060F1A !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--iot-dk) !important; }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--txt);
+      border-radius: 2px;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6,15,26,0.98);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--txt);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color var(--tr);
+    }
+    .mobile-menu a:hover { color: var(--iot); }
+    .mobile-close {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--txt-muted);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: hue-rotate(160deg) saturate(0.7) brightness(0.5);
+      animation: kenBurns 22s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+      0%   { transform: scale(1) translateX(0); }
+      100% { transform: scale(1.07) translateX(-2%); }
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(6,15,26,0.9) 0%,
+        rgba(0,139,139,0.2) 50%,
+        rgba(6,15,26,0.85) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8rem 2rem 4rem;
+      width: 100%;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0,200,200,0.1);
+      border: 1px solid rgba(0,200,200,0.25);
+      border-radius: 100px;
+      padding: 0.3rem 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-tag-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--iot);
+      border-radius: 50%;
+      animation: pulse-iot 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse-iot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.5); }
+    }
+    .hero-tag span {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--iot);
+    }
+    .hero-title {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.0;
+      margin-bottom: 0.5rem;
+    }
+    .hero-title .accent { color: var(--iot); }
+    .hero-subtitle {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: clamp(0.85rem, 2vw, 1.05rem);
+      color: var(--iot);
+      letter-spacing: 0.03em;
+      margin-bottom: 1.5rem;
+      opacity: 0.85;
+    }
+    .hero-desc {
+      font-size: 1rem;
+      color: rgba(220,232,240,0.78);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--iot);
+      color: #060F1A;
+      padding: 0.85rem 1.8rem;
+      border-radius: 7px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all var(--tr);
+    }
+    .btn-primary:hover {
+      background: var(--iot-dk);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,200,200,0.3);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--txt);
+      padding: 0.85rem 1.8rem;
+      border-radius: 7px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgba(220,232,240,0.25);
+      transition: all var(--tr);
+    }
+    .btn-outline:hover { border-color: var(--iot); color: var(--iot); }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      background: linear-gradient(90deg, var(--iot-dk), var(--iot), var(--iot-dk));
+      overflow: hidden;
+      padding: 0.65rem 0;
+    }
+    .ticker-inner {
+      display: flex;
+      gap: 3.5rem;
+      white-space: nowrap;
+      animation: ticker 38s linear infinite;
+    }
+    @keyframes ticker { 0% { transform:translateX(0); } 100% { transform:translateX(-50%); } }
+    .tick {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: rgba(6,15,26,0.85);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── PLATFORM SECTION ── */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .platform-steps { display: flex; flex-direction: column; gap: 1.5rem; }
+    .platform-step {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      background: rgba(0,200,200,0.1);
+      border: 1px solid rgba(0,200,200,0.3);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--iot);
+      flex-shrink: 0;
+    }
+
+    /* ── PRODUCTS ── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.25rem;
+    }
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-align: center;
+      transition: all var(--tr);
+      cursor: pointer;
+    }
+    .product-card:hover {
+      border-color: var(--iot);
+      box-shadow: 0 0 24px var(--glow);
+      transform: translateY(-4px);
+    }
+    .product-img-wrap {
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      background: var(--bg-card2);
+      border-radius: 8px;
+      padding: 0.75rem;
+    }
+    .product-img-wrap img { max-height: 80px; width: auto; object-fit: contain; }
+    .product-name {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--iot);
+      margin-bottom: 0.4rem;
+    }
+    .product-desc {
+      font-size: 0.78rem;
+      color: var(--txt-muted);
+      line-height: 1.5;
+    }
+    .product-badge {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      color: rgba(0,200,200,0.7);
+      border: 1px solid rgba(0,200,200,0.2);
+      border-radius: 4px;
+      padding: 0.15rem 0.4rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── PRICING ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .pricing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      transition: all var(--tr);
+    }
+    .pricing-card.featured {
+      border-color: var(--iot);
+      background: linear-gradient(160deg, rgba(0,200,200,0.07), var(--bg-card));
+      box-shadow: 0 0 30px var(--glow);
+    }
+    .pricing-card:hover {
+      border-color: var(--iot);
+      box-shadow: 0 0 24px var(--glow);
+      transform: translateY(-3px);
+    }
+    .pricing-tier {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--txt-muted);
+      margin-bottom: 0.5rem;
+    }
+    .pricing-amount {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--iot);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .pricing-period {
+      font-size: 0.8rem;
+      color: var(--txt-muted);
+      margin-bottom: 1.5rem;
+    }
+    .pricing-feature {
+      font-size: 0.82rem;
+      color: var(--txt-muted);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .pricing-feature::before { content: '◆'; color: var(--iot); font-size: 0.5rem; }
+    .pricing-cta {
+      display: block;
+      margin-top: 1.5rem;
+      background: rgba(0,200,200,0.12);
+      border: 1px solid rgba(0,200,200,0.3);
+      color: var(--iot);
+      padding: 0.6rem;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all var(--tr);
+      cursor: pointer;
+    }
+    .pricing-cta:hover { background: var(--iot); color: #060F1A; }
+    .pricing-card.featured .pricing-cta { background: var(--iot); color: #060F1A; }
+    .pricing-featured-badge {
+      display: inline-block;
+      background: var(--iot);
+      color: #060F1A;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ── USE CASES ── */
+    .usecase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .usecase-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: all var(--tr);
+    }
+    .usecase-card:hover {
+      border-color: var(--iot);
+      box-shadow: 0 0 24px var(--glow);
+    }
+    .usecase-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(0,200,200,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+    .usecase-icon svg { width: 24px; height: 24px; stroke: var(--iot); fill: none; stroke-width: 1.7; }
+
+    /* ── PARTNERS ── */
+    .partner-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .partner-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      text-align: center;
+      transition: all var(--tr);
+    }
+    .partner-card:hover {
+      border-color: rgba(0,200,200,0.4);
+    }
+    .partner-logo-wrap {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .partner-logo-wrap img { max-height: 50px; max-width: 140px; object-fit: contain; }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-label {
+      display: block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--txt-muted);
+      margin-bottom: 0.4rem;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.75rem 1rem;
+      color: var(--txt);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color var(--tr), box-shadow var(--tr);
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--iot);
+      box-shadow: 0 0 0 3px rgba(0,200,200,0.12);
+    }
+    .form-select { appearance: none; cursor: pointer; }
+    .form-textarea { resize: vertical; min-height: 110px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-submit {
+      width: 100%;
+      background: var(--iot);
+      color: #060F1A;
+      border: none;
+      padding: 0.9rem;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: 'IBM Plex Sans', sans-serif;
+      cursor: pointer;
+      transition: all var(--tr);
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover {
+      background: var(--iot-dk);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0,200,200,0.3);
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+      background: rgba(0,200,200,0.06);
+      border: 1px solid var(--iot);
+      border-radius: var(--radius);
+    }
+    .form-success.show { display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-surf);
+      border-top: 1px solid var(--border);
+      padding: 3rem 0 1.5rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 2.5rem;
+    }
+    .footer-logo { height: 36px; width: auto; margin-bottom: 1rem; }
+    .footer-desc { font-size: 0.84rem; color: var(--txt-muted); line-height: 1.7; }
+    .footer-col-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--txt);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 0.5rem; }
+    .footer-links a {
+      color: var(--txt-muted);
+      font-size: 0.84rem;
+      text-decoration: none;
+      transition: color var(--tr);
+    }
+    .footer-links a:hover { color: var(--iot); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-copyright { font-size: 0.78rem; color: var(--txt-muted); }
+    .footer-scripture { font-style: italic; font-size: 0.76rem; color: rgba(122,154,176,0.55); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .platform-grid, .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-buttons { flex-direction: column; align-items: flex-start; }
+      section { padding: 3.5rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ================================================================
+     NAVIGATION
+     ================================================================ -->
+<nav id="nav">
+  <a href="#hero">
+    <img src="assets/logos/sv-iot-logo-transparent.png" alt="Smart Vision IoT" class="nav-logo">
+  </a>
+  <div class="nav-links">
+    <a href="#platform">Platform</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#products">Products</a>
+    <a href="#use-cases">Use Cases</a>
+    <a href="#pricing">Pricing</a>
+    <a href="http://smart-vision.co.za" class="nav-back">← Main Site</a>
+    <a href="#contact" class="nav-cta">Get a Demo</a>
+  </div>
+  <div class="nav-hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <span class="mobile-close" onclick="toggleMenu()">✕</span>
+  <a href="#platform" onclick="toggleMenu()">Platform</a>
+  <a href="#products" onclick="toggleMenu()">Products</a>
+  <a href="#pricing" onclick="toggleMenu()">Pricing</a>
+  <a href="#use-cases" onclick="toggleMenu()">Use Cases</a>
+  <a href="#contact" onclick="toggleMenu()">Get a Demo</a>
+</div>
+
+<!-- ================================================================
+     HERO
+     ================================================================ -->
+<section id="hero">
+  <div class="hero-bg">
+    <img
+      src="assets/images/sv-banner.jpg"
+      alt="Smart Vision IoT"
+      class="hero-img"
+      loading="eager"
+    >
+    <div class="scanlines"></div>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <div class="hero-tag-dot"></div>
+      <span>Sigfox 0G Network · Live Monitoring</span>
+    </div>
+    <h1 class="hero-title">
+      Making the<br>
+      <span class="accent">Invisible</span><br>
+      Visible.
+    </h1>
+    <p class="hero-subtitle">RAMAC™ Sensors · A-Eye Cloud Platform · Sigfox 0G</p>
+    <p class="hero-desc">
+      Industrial-grade IoT sensor deployments for construction, agriculture, and asset monitoring.
+      Long-range. Low-power. No SIM required.
+    </p>
+    <div class="hero-buttons">
+      <a href="#products" class="btn-primary">
+        View RAMAC™ Devices
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#contact" class="btn-outline">Request a Demo</a>
+    </div>
+    <!-- Live stats strip -->
+    <div style="display:flex;gap:2rem;margin-top:3rem;flex-wrap:wrap;">
+      <div>
+        <div class="mono" style="font-size:0.65rem;color:var(--txt-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.2rem;">Network</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;color:var(--iot);">Sigfox 0G</div>
+      </div>
+      <div style="width:1px;background:var(--border);"></div>
+      <div>
+        <div class="mono" style="font-size:0.65rem;color:var(--txt-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.2rem;">Battery Life</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;color:var(--iot);">3+ Years</div>
+      </div>
+      <div style="width:1px;background:var(--border);"></div>
+      <div>
+        <div class="mono" style="font-size:0.65rem;color:var(--txt-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.2rem;">Range</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;color:var(--iot);">Up to 50km</div>
+      </div>
+      <div style="width:1px;background:var(--border);"></div>
+      <div>
+        <div class="mono" style="font-size:0.65rem;color:var(--txt-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.2rem;">Coverage</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;color:var(--iot);">SA-Wide</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="tick">◆ Sigfox 0G Ultra-Narrowband Network</span>
+    <span class="tick">◆ RAMAC™ Hardware by G-Matrix Systems</span>
+    <span class="tick">◆ A-Eye AI Monitoring Platform</span>
+    <span class="tick">◆ No SIM Card Required</span>
+    <span class="tick">◆ 3+ Year Battery Life</span>
+    <span class="tick">◆ Construction · Agriculture · Asset Tracking</span>
+    <span class="tick">◆ Annual Subscription from R360/year</span>
+    <span class="tick">◆ Sigfox 0G Ultra-Narrowband Network</span>
+    <span class="tick">◆ RAMAC™ Hardware by G-Matrix Systems</span>
+    <span class="tick">◆ A-Eye AI Monitoring Platform</span>
+    <span class="tick">◆ No SIM Card Required</span>
+    <span class="tick">◆ 3+ Year Battery Life</span>
+    <span class="tick">◆ Construction · Agriculture · Asset Tracking</span>
+    <span class="tick">◆ Annual Subscription from R360/year</span>
+  </div>
+</div>
+
+<!-- ================================================================
+     THE PLATFORM
+     ================================================================ -->
+<section id="platform" class="section-alt">
+  <div class="container">
+    <div class="platform-grid">
+      <div>
+        <span class="label">How It Works</span>
+        <h2 class="section-heading" style="margin-top:0.5rem;">The Intelligent<br>Platform</h2>
+        <div style="border-left:3px solid var(--iot);padding-left:0.9rem;margin:1rem 0 2rem;">
+          <p style="font-style:italic;color:var(--txt-muted);font-size:0.88rem;">
+            "For he looketh to the ends of the earth, and seeth under the whole heaven."
+          </p>
+          <p class="mono" style="font-size:0.72rem;color:var(--iot);margin-top:0.3rem;">— Job 28:24</p>
+        </div>
+        <div class="platform-steps">
+          <div class="platform-step">
+            <div class="step-num">01</div>
+            <div>
+              <h4 style="font-size:1rem;margin-bottom:0.3rem;">Deploy RAMAC™ Sensor</h4>
+              <p style="font-size:0.87rem;color:var(--txt-muted);line-height:1.6;">Place the appropriate RAMAC device — no cabling, no SIM. It self-activates on the Sigfox 0G network within minutes.</p>
+            </div>
+          </div>
+          <div class="platform-step">
+            <div class="step-num">02</div>
+            <div>
+              <h4 style="font-size:1rem;margin-bottom:0.3rem;">Data Travels via Sigfox 0G</h4>
+              <p style="font-size:0.87rem;color:var(--txt-muted);line-height:1.6;">Ultra-narrowband radio transmits sensor readings over South Africa's Sigfox network. Long range, deep penetration, years on a single battery.</p>
+            </div>
+          </div>
+          <div class="platform-step">
+            <div class="step-num">03</div>
+            <div>
+              <h4 style="font-size:1rem;margin-bottom:0.3rem;">A-Eye Platform Processes</h4>
+              <p style="font-size:0.87rem;color:var(--txt-muted);line-height:1.6;">The A-Eye monitoring cloud ingests raw telemetry and applies AI-driven rules to generate alerts, trends, and dashboards.</p>
+            </div>
+          </div>
+          <div class="platform-step">
+            <div class="step-num">04</div>
+            <div>
+              <h4 style="font-size:1rem;margin-bottom:0.3rem;">Act on Real Insights</h4>
+              <p style="font-size:0.87rem;color:var(--txt-muted);line-height:1.6;">Receive alerts via SMS, email, or dashboard. See trends before they become failures. Document compliance automatically.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Platform Architecture SVG -->
+      <div>
+        <svg viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;margin:0 auto;">
+          <rect width="440" height="440" rx="12" fill="#0C1824"/>
+          <rect width="440" height="440" rx="12" fill="none" stroke="rgba(0,200,200,0.15)" stroke-width="1"/>
+
+          <!-- Sensor Node -->
+          <rect x="20" y="170" width="100" height="100" rx="10" fill="rgba(0,200,200,0.06)" stroke="rgba(0,200,200,0.3)" stroke-width="1"/>
+          <text x="70" y="212" text-anchor="middle" fill="#00C8C8" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="500">RAMAC™</text>
+          <text x="70" y="226" text-anchor="middle" fill="#7A9AB0" font-family="IBM Plex Mono,monospace" font-size="8">SENSOR</text>
+          <circle cx="70" cy="250" r="5" fill="rgba(0,200,200,0.4)" stroke="#00C8C8" stroke-width="1"/>
+          <text x="70" y="264" text-anchor="middle" fill="#7A9AB0" font-family="IBM Plex Mono,monospace" font-size="7">ACTIVE</text>
+
+          <!-- Signal waves -->
+          <path d="M125 218 Q155 200 185 218" fill="none" stroke="rgba(0,200,200,0.25)" stroke-width="1" stroke-dasharray="4,3"/>
+          <path d="M125 208 Q160 185 195 208" fill="none" stroke="rgba(0,200,200,0.18)" stroke-width="1" stroke-dasharray="4,3"/>
+          <path d="M125 228 Q155 215 185 228" fill="none" stroke="rgba(0,200,200,0.18)" stroke-width="1" stroke-dasharray="4,3"/>
+
+          <!-- Sigfox Network Node -->
+          <rect x="170" y="150" width="100" height="140" rx="10" fill="rgba(0,200,200,0.08)" stroke="rgba(0,200,200,0.4)" stroke-width="1.2"/>
+          <text x="220" y="192" text-anchor="middle" fill="#00C8C8" font-family="Rajdhani,sans-serif" font-size="13" font-weight="700">SIGFOX</text>
+          <text x="220" y="208" text-anchor="middle" fill="#7A9AB0" font-family="IBM Plex Mono,monospace" font-size="8">0G NETWORK</text>
+          <line x1="200" y1="225" x2="240" y2="225" stroke="rgba(0,200,200,0.2)" stroke-width="1"/>
+          <text x="220" y="240" text-anchor="middle" fill="#7A9AB0" font-family="IBM Plex Mono,monospace" font-size="7">50km range</text>
+          <text x="220" y="253" text-anchor="middle" fill="#7A9AB0" font-family="IBM Plex Mono,monospace" font-size="7">0.5mW TX power</text>
+          <text x="220" y="266" text-anchor="middle" fill="#7A9AB0" font-family="IBM Plex Mono,monospace" font-size="7">3yr battery</text>
+
+          <!-- Arrow right -->
+          <line x1="275" y1="220" x2="310" y2="220" stroke="rgba(0,200,200,0.4)" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <polygon points="310,215 320,220 310,225" fill="rgba(0,200,200,0.6)"/>
+
+          <!-- A-Eye Node -->
+          <rect x="320" y="150" width="100" height="140" rx="10" fill="rgba(0,200,200,0.05)" stroke="rgba(0,200,200,0.3)" stroke-width="1"/>
+          <text x="370" y="192" text-anchor="middle" fill="#00C8C8" font-family="Rajdhani,sans-serif" font-size="13" font-weight="700">A-EYE</text>
+          <text x="370" y="206" text-anchor="middle" fill="#7A9AB0" font-family="IBM Plex Mono,monospace" font-size="7.5">CLOUD PLATFORM</text>
+          <line x1="345" y1="218" x2="395" y2="218" stroke="rgba(0,200,200,0.15)" stroke-width="1"/>
+          <text x="370" y="233" text-anchor="middle" fill="#7A9AB0" font-family="IBM Plex Mono,monospace" font-size="7">AI Monitoring</text>
+          <text x="370" y="246" text-anchor="middle" fill="#7A9AB0" font-family="IBM Plex Mono,monospace" font-size="7">Dashboards</text>
+          <text x="370" y="259" text-anchor="middle" fill="#7A9AB0" font-family="IBM Plex Mono,monospace" font-size="7">SMS Alerts</text>
+          <text x="370" y="272" text-anchor="middle" fill="#7A9AB0" font-family="IBM Plex Mono,monospace" font-size="7">Reporting</text>
+
+          <!-- Bottom: Use cases -->
+          <rect x="60" y="330" width="100" height="40" rx="6" fill="rgba(0,200,200,0.05)" stroke="rgba(0,200,200,0.2)" stroke-width="1"/>
+          <text x="110" y="355" text-anchor="middle" fill="#7A9AB0" font-family="IBM Plex Mono,monospace" font-size="8">Construction</text>
+          <rect x="170" y="330" width="100" height="40" rx="6" fill="rgba(0,200,200,0.05)" stroke="rgba(0,200,200,0.2)" stroke-width="1"/>
+          <text x="220" y="355" text-anchor="middle" fill="#7A9AB0" font-family="IBM Plex Mono,monospace" font-size="8">Agriculture</text>
+          <rect x="280" y="330" width="100" height="40" rx="6" fill="rgba(0,200,200,0.05)" stroke="rgba(0,200,200,0.2)" stroke-width="1"/>
+          <text x="330" y="355" text-anchor="middle" fill="#7A9AB0" font-family="IBM Plex Mono,monospace" font-size="8">Asset Tracking</text>
+
+          <!-- Connecting lines from A-Eye to use cases -->
+          <line x1="370" y1="290" x2="110" y2="330" stroke="rgba(0,200,200,0.1)" stroke-width="1" stroke-dasharray="3,4"/>
+          <line x1="370" y1="290" x2="220" y2="330" stroke="rgba(0,200,200,0.1)" stroke-width="1" stroke-dasharray="3,4"/>
+          <line x1="370" y1="290" x2="330" y2="330" stroke="rgba(0,200,200,0.1)" stroke-width="1" stroke-dasharray="3,4"/>
+
+          <!-- Label bar -->
+          <text x="220" y="60" text-anchor="middle" fill="rgba(0,200,200,0.5)" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing="2">SMART VISION IoT — PLATFORM ARCHITECTURE</text>
+          <line x1="40" y1="70" x2="400" y2="70" stroke="rgba(0,200,200,0.1)" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     SOLUTIONS — PROBLEM-FIRST MAPPING
+     ================================================================ -->
+<section id="solutions">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <span class="label">Solutions</span>
+      <h2 class="section-heading" style="margin-top:0.5rem;">What Problem<br>Are You Solving?</h2>
+      <p style="color:var(--txt-muted);max-width:540px;margin:0.8rem auto 0;font-size:0.92rem;line-height:1.65;">
+        Each solution maps a real operational pain point to the right RAMAC™ device and subscription tier.
+        No guesswork — just the right sensor for the job.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;">
+
+      <!-- Solution 1: Cold Chain -->
+      <div class="card" style="border-left:3px solid var(--iot);">
+        <div style="display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.2rem;">
+          <div style="width:44px;height:44px;background:rgba(0,200,200,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--iot)" stroke-width="1.7" stroke-linecap="round"><path d="M12 2v6M12 16v6M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M2 12h6M16 12h6M4.93 19.07l4.24-4.24M14.83 9.17l4.24-4.24"/></svg>
+          </div>
+          <div>
+            <div class="mono" style="font-size:0.65rem;color:var(--txt-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">The Problem</div>
+            <h3 style="font-size:1.05rem;line-height:1.3;">Cold chain compliance is manual, risky, and expensive to audit</h3>
+          </div>
+        </div>
+        <p style="font-size:0.85rem;color:var(--txt-muted);line-height:1.65;margin-bottom:1.2rem;">
+          R638 requires documented temperature logs for all food and pharmaceutical cold storage.
+          Manual checks fail. Fines reach R500,000. Insurance exclusions follow non-compliance.
+        </p>
+        <div style="background:var(--bg-card2);border-radius:8px;padding:1rem;margin-bottom:1rem;">
+          <div class="mono" style="font-size:0.65rem;color:var(--iot);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.6rem;">The Solution</div>
+          <div style="font-size:0.88rem;color:var(--txt);line-height:1.6;">
+            RAMAC <strong>TMST1</strong> temperature string sensor continuously logs cold room / fridge temperature.
+            A-Eye generates automated R638 compliance reports and alerts on breach — 24/7, no staff required.
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <span style="background:rgba(0,200,200,0.1);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.55rem;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--iot);">RAMAC TMST1</span>
+            <span style="background:rgba(0,200,200,0.1);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.55rem;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--iot);">A-Eye Platform</span>
+          </div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--txt-muted);">Recommended: Standard tier</span>
+        </div>
+      </div>
+
+      <!-- Solution 2: Water / Borehole -->
+      <div class="card" style="border-left:3px solid var(--iot);">
+        <div style="display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.2rem;">
+          <div style="width:44px;height:44px;background:rgba(0,200,200,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--iot)" stroke-width="1.7" stroke-linecap="round"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
+          </div>
+          <div>
+            <div class="mono" style="font-size:0.65rem;color:var(--txt-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">The Problem</div>
+            <h3 style="font-size:1.05rem;line-height:1.3;">You don't know your tank level until it's already empty</h3>
+          </div>
+        </div>
+        <p style="font-size:0.85rem;color:var(--txt-muted);line-height:1.65;margin-bottom:1.2rem;">
+          Boreholes, JoJo tanks, and water storage are invisible without monitoring.
+          Operations halt unexpectedly. Pumps run dry and burn out — thousands in repairs.
+          Municipal supply disruptions compound the problem daily.
+        </p>
+        <div style="background:var(--bg-card2);border-radius:8px;padding:1rem;margin-bottom:1rem;">
+          <div class="mono" style="font-size:0.65rem;color:var(--iot);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.6rem;">The Solution</div>
+          <div style="font-size:0.88rem;color:var(--txt);line-height:1.6;">
+            RAMAC <strong>DS1</strong> ultrasonic level sensor measures tank depth in real time.
+            A-Eye alerts at your chosen threshold — before the pump runs dry.
+            No cabling, no excavation, battery-powered for years.
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <span style="background:rgba(0,200,200,0.1);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.55rem;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--iot);">RAMAC DS1</span>
+            <span style="background:rgba(0,200,200,0.1);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.55rem;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--iot);">A-Eye Platform</span>
+          </div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--txt-muted);">Recommended: Basic tier</span>
+        </div>
+      </div>
+
+      <!-- Solution 3: Generator / Diesel -->
+      <div class="card" style="border-left:3px solid var(--iot);">
+        <div style="display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.2rem;">
+          <div style="width:44px;height:44px;background:rgba(0,200,200,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--iot)" stroke-width="1.7" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div>
+            <div class="mono" style="font-size:0.65rem;color:var(--txt-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">The Problem</div>
+            <h3 style="font-size:1.05rem;line-height:1.3;">Diesel theft and generator downtime go undetected until it's too late</h3>
+          </div>
+        </div>
+        <p style="font-size:0.85rem;color:var(--txt-muted);line-height:1.65;margin-bottom:1.2rem;">
+          80% of commercial generators run with zero monitoring. Diesel theft costs operators
+          tens of thousands monthly. Insurance companies are requiring automated monitoring.
+          Failure goes undetected until operations halt.
+        </p>
+        <div style="background:var(--bg-card2);border-radius:8px;padding:1rem;margin-bottom:1rem;">
+          <div class="mono" style="font-size:0.65rem;color:var(--iot);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.6rem;">The Solution</div>
+          <div style="font-size:0.88rem;color:var(--txt);line-height:1.6;">
+            RAMAC <strong>P1</strong> pulse counter tracks fuel consumption. RAMAC <strong>MD1L</strong> detects
+            enclosure opens. A-Eye alerts within seconds of an anomaly — day or night.
+            Most sites recover the monitoring cost within 60–90 days.
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <span style="background:rgba(0,200,200,0.1);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.55rem;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--iot);">RAMAC P1</span>
+            <span style="background:rgba(0,200,200,0.1);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.55rem;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--iot);">RAMAC MD1L</span>
+          </div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--txt-muted);">Recommended: Standard tier</span>
+        </div>
+      </div>
+
+      <!-- Solution 4: Asset Tracking -->
+      <div class="card" style="border-left:3px solid var(--iot);">
+        <div style="display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.2rem;">
+          <div style="width:44px;height:44px;background:rgba(0,200,200,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--iot)" stroke-width="1.7" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="mono" style="font-size:0.65rem;color:var(--txt-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">The Problem</div>
+            <h3 style="font-size:1.05rem;line-height:1.3;">You don't know where your high-value assets are right now</h3>
+          </div>
+        </div>
+        <p style="font-size:0.85rem;color:var(--txt-muted);line-height:1.65;margin-bottom:1.2rem;">
+          Generators, compressors, trailers, construction equipment — worth millions, tracked by nobody.
+          Theft, unauthorised movement, and insurance non-compliance are the costly result.
+        </p>
+        <div style="background:var(--bg-card2);border-radius:8px;padding:1rem;margin-bottom:1rem;">
+          <div class="mono" style="font-size:0.65rem;color:var(--iot);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.6rem;">The Solution</div>
+          <div style="font-size:0.88rem;color:var(--txt);line-height:1.6;">
+            RAMAC <strong>AT1L</strong> or <strong>AT2</strong> GPS tracker attaches to any asset.
+            Reports location on movement, schedule, or alert trigger. A-Eye geo-fencing
+            raises an alarm the moment an asset leaves an approved zone.
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <span style="background:rgba(0,200,200,0.1);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.55rem;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--iot);">RAMAC AT1L</span>
+            <span style="background:rgba(0,200,200,0.1);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.55rem;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--iot);">RAMAC AT2</span>
+          </div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--txt-muted);">Recommended: Standard tier</span>
+        </div>
+      </div>
+
+      <!-- Solution 5: Sub-metering -->
+      <div class="card" style="border-left:3px solid var(--iot);">
+        <div style="display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.2rem;">
+          <div style="width:44px;height:44px;background:rgba(0,200,200,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--iot)" stroke-width="1.7" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div>
+            <div class="mono" style="font-size:0.65rem;color:var(--txt-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">The Problem</div>
+            <h3 style="font-size:1.05rem;line-height:1.3;">Water or electricity consumption data is invisible at tenant or department level</h3>
+          </div>
+        </div>
+        <p style="font-size:0.85rem;color:var(--txt-muted);line-height:1.65;margin-bottom:1.2rem;">
+          Multi-tenant properties, estates, and industrial facilities cannot accurately allocate
+          utility costs without sub-metering. Manual meter readings are inaccurate and labour-intensive.
+          Leaks and waste go undetected for months.
+        </p>
+        <div style="background:var(--bg-card2);border-radius:8px;padding:1rem;margin-bottom:1rem;">
+          <div class="mono" style="font-size:0.65rem;color:var(--iot);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.6rem;">The Solution</div>
+          <div style="font-size:0.88rem;color:var(--txt);line-height:1.6;">
+            RAMAC <strong>P1</strong> or <strong>P1U</strong> pulse counters attach to any existing pulse-output
+            water or electricity meter. A-Eye accumulates readings and produces automated consumption reports
+            per unit — billable, auditable, accurate.
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <span style="background:rgba(0,200,200,0.1);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.55rem;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--iot);">RAMAC P1</span>
+            <span style="background:rgba(0,200,200,0.1);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.55rem;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--iot);">RAMAC P1U</span>
+          </div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--txt-muted);">Recommended: Basic tier</span>
+        </div>
+      </div>
+
+      <!-- Solution 6: Environmental / Site Conditions -->
+      <div class="card" style="border-left:3px solid var(--iot);">
+        <div style="display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.2rem;">
+          <div style="width:44px;height:44px;background:rgba(0,200,200,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--iot)" stroke-width="1.7" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div>
+            <div class="mono" style="font-size:0.65rem;color:var(--txt-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">The Problem</div>
+            <h3 style="font-size:1.05rem;line-height:1.3;">Site or building conditions affect quality, safety, or compliance — but nobody is watching</h3>
+          </div>
+        </div>
+        <p style="font-size:0.85rem;color:var(--txt-muted);line-height:1.65;margin-bottom:1.2rem;">
+          Server rooms, warehouses, construction sites, and agricultural facilities all have
+          environmental conditions that matter — temperature, humidity, access events —
+          but are rarely monitored continuously.
+        </p>
+        <div style="background:var(--bg-card2);border-radius:8px;padding:1rem;margin-bottom:1rem;">
+          <div class="mono" style="font-size:0.65rem;color:var(--iot);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.6rem;">The Solution</div>
+          <div style="font-size:0.88rem;color:var(--txt);line-height:1.6;">
+            RAMAC <strong>MD1L</strong> multi-sensor captures temperature, humidity, and door/window events in one device.
+            A-Eye triggers configurable alerts — by shift, by threshold, or by time window.
+            One sensor, three critical data streams.
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <span style="background:rgba(0,200,200,0.1);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.55rem;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--iot);">RAMAC MD1L</span>
+            <span style="background:rgba(0,200,200,0.1);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.55rem;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--iot);">A-Eye Platform</span>
+          </div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--txt-muted);">Recommended: Basic tier</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:2.5rem;">
+      <p style="color:var(--txt-muted);font-size:0.88rem;margin-bottom:1rem;">Not sure which solution fits your challenge?</p>
+      <a href="#contact" class="btn-primary">Talk to Our IoT Team</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PRODUCTS — RAMAC DEVICE CATALOGUE
+     ================================================================ -->
+<section id="products">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <span class="label">Hardware</span>
+      <h2 class="section-heading" style="margin-top:0.5rem;">RAMAC™ Device Catalogue</h2>
+      <p style="color:var(--txt-muted);max-width:520px;margin:0.8rem auto 0;font-size:0.92rem;line-height:1.65;">
+        Industrial-grade sensors by G-Matrix Systems, certified for the Sigfox 0G network.
+        IP-rated, battery-powered, ready to deploy.
+      </p>
+    </div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="assets/images/MD1-300.png" alt="RAMAC MD1L Multi-sensor" loading="lazy">
+        </div>
+        <div class="product-name">RAMAC MD1L</div>
+        <div class="product-desc">Multi-sensor — temperature, humidity, door/window open detection</div>
+        <span class="product-badge">Sigfox 0G</span>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="assets/images/AT1-300.png" alt="RAMAC AT1L Asset Tracker" loading="lazy">
+        </div>
+        <div class="product-name">RAMAC AT1L</div>
+        <div class="product-desc">GPS asset tracker — vehicles, equipment, high-value assets</div>
+        <span class="product-badge">GPS + Sigfox</span>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="assets/images/AT2-300.png" alt="RAMAC AT2 Tracker" loading="lazy">
+        </div>
+        <div class="product-name">RAMAC AT2</div>
+        <div class="product-desc">Advanced asset tracker with extended battery and motion detection</div>
+        <span class="product-badge">GPS + Sigfox</span>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="assets/images/DS1-300.png" alt="RAMAC DS1 Distance Sensor" loading="lazy">
+        </div>
+        <div class="product-name">RAMAC DS1</div>
+        <div class="product-desc">Distance / level sensor — tank levels, skip fullness, flood monitoring</div>
+        <span class="product-badge">Sigfox 0G</span>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="assets/images/P1-300.png" alt="RAMAC P1 Pulse Counter" loading="lazy">
+        </div>
+        <div class="product-name">RAMAC P1</div>
+        <div class="product-desc">Pulse counter — water meters, electricity sub-metering, production counts</div>
+        <span class="product-badge">Sigfox 0G</span>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="assets/images/P1U-300.png" alt="RAMAC P1U Universal Counter" loading="lazy">
+        </div>
+        <div class="product-name">RAMAC P1U</div>
+        <div class="product-desc">Universal pulse counter with configurable input for bespoke metering applications</div>
+        <span class="product-badge">Sigfox 0G</span>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="assets/images/TMST1-300.png" alt="RAMAC TMST1 Temperature String" loading="lazy">
+        </div>
+        <div class="product-name">RAMAC TMST1</div>
+        <div class="product-desc">Temperature string sensor — cold chain, food storage, server rooms</div>
+        <span class="product-badge">Cold Chain</span>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="assets/images/ELC1a-300.png" alt="RAMAC ELC1 Enclosure" loading="lazy">
+        </div>
+        <div class="product-name">RAMAC ELC1</div>
+        <div class="product-desc">Weatherproof enclosure system for outdoor and industrial deployments</div>
+        <span class="product-badge">IP-Rated</span>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="#contact" class="btn-primary">Request Product Spec Sheet</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PRICING
+     ================================================================ -->
+<section id="pricing" class="section-alt">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <span class="label">Subscriptions</span>
+      <h2 class="section-heading" style="margin-top:0.5rem;">Simple Annual Pricing</h2>
+      <p style="color:var(--txt-muted);max-width:520px;margin:0.8rem auto 0;font-size:0.9rem;line-height:1.65;">
+        Annual connectivity &amp; platform subscriptions per device. Hardware is purchased separately —
+        pricing and a full BOM quotation available on request.
+        All tiers include A-Eye platform access and Sigfox 0G network connectivity.
+      </p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-tier">Basic</div>
+        <div class="pricing-amount">R360</div>
+        <div class="pricing-period">per device / per year</div>
+        <div class="pricing-feature">140 messages / day</div>
+        <div class="pricing-feature">A-Eye dashboard access</div>
+        <div class="pricing-feature">Email alerts</div>
+        <div class="pricing-feature">Basic reporting</div>
+        <a href="#contact" class="pricing-cta">Enquire Now</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-featured-badge">Most Popular</div>
+        <div class="pricing-tier">Standard</div>
+        <div class="pricing-amount">R720</div>
+        <div class="pricing-period">per device / per year</div>
+        <div class="pricing-feature">280 messages / day</div>
+        <div class="pricing-feature">A-Eye dashboard + API</div>
+        <div class="pricing-feature">SMS + email alerts</div>
+        <div class="pricing-feature">Historical trend reports</div>
+        <a href="#contact" class="pricing-cta">Enquire Now</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tier">Professional</div>
+        <div class="pricing-amount">R1 080</div>
+        <div class="pricing-period">per device / per year</div>
+        <div class="pricing-feature">Unlimited messages</div>
+        <div class="pricing-feature">Full A-Eye API access</div>
+        <div class="pricing-feature">Multi-channel alerts</div>
+        <div class="pricing-feature">Custom dashboards</div>
+        <a href="#contact" class="pricing-cta">Enquire Now</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tier">Enterprise</div>
+        <div class="pricing-amount">R1 450</div>
+        <div class="pricing-period">per device / per year</div>
+        <div class="pricing-feature">Unlimited + priority routing</div>
+        <div class="pricing-feature">Dedicated account manager</div>
+        <div class="pricing-feature">SLA-backed uptime</div>
+        <div class="pricing-feature">White-label dashboard option</div>
+        <a href="#contact" class="pricing-cta">Enquire Now</a>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <p style="font-size:0.8rem;color:var(--txt-muted);margin-bottom:0.5rem;">
+        All prices exclude VAT · Volume discounts available for 10+ devices · Hardware quotation on request
+      </p>
+      <a href="#contact" class="btn-outline" style="margin-top:0.5rem;display:inline-flex;font-size:0.85rem;">Request Hardware Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     USE CASES
+     ================================================================ -->
+<section id="use-cases">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <span class="label">Applications</span>
+      <h2 class="section-heading" style="margin-top:0.5rem;">Industry Use Cases</h2>
+    </div>
+    <div class="usecase-grid">
+
+      <!-- Use Case 1: Cold Chain R638 -->
+      <div class="usecase-card">
+        <div class="usecase-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2v6M12 16v6M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M2 12h6M16 12h6M4.93 19.07l4.24-4.24M14.83 9.17l4.24-4.24"/></svg>
+        </div>
+        <h3 style="font-size:1.15rem;margin-bottom:0.35rem;">Cold Chain &amp; R638 Compliance</h3>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--iot);margin-bottom:0.8rem;">Butcheries · Pharmacies · Food Distribution</div>
+        <p style="font-size:0.87rem;color:var(--txt-muted);line-height:1.65;margin-bottom:1rem;">
+          South Africa's R638 regulation mandates documented temperature monitoring for all
+          food and pharmaceutical cold storage. Enforcement is tightening — fines reach
+          R500,000 with product seizures and insurance exclusions for non-compliance.
+        </p>
+        <p style="font-size:0.87rem;color:var(--txt-muted);line-height:1.65;margin-bottom:1rem;">
+          Smart Vision IoT deploys RAMAC TMST1 sensors in cold rooms, fridges, and vehicle holds
+          across a butchery, pharmacy chain, or food distributor. A-Eye generates automated
+          R638 audit reports — date-stamped, exportable, and audit-ready — with instant alerts
+          when temperature breaches occur, 24/7.
+        </p>
+        <div style="border-top:1px solid var(--border);padding-top:0.8rem;margin-top:0.5rem;">
+          <div style="font-size:0.78rem;color:var(--txt-muted);margin-bottom:0.3rem;">Reference deployment:</div>
+          <div style="font-size:0.82rem;color:var(--txt);">Pico Gro, Glen Austin — live cold room POC</div>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem;">
+          <span style="background:rgba(0,200,200,0.08);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--iot);">TMST1</span>
+          <span style="background:rgba(0,200,200,0.08);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--iot);">DS1</span>
+          <span style="background:rgba(0,200,200,0.08);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--iot);">A-Eye 24/7</span>
+        </div>
+      </div>
+
+      <!-- Use Case 2: Agriculture -->
+      <div class="usecase-card">
+        <div class="usecase-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22V12M12 12C12 7 7 4 2 4M12 12C12 7 17 4 22 4M12 22C7 22 2 17 2 12V4M12 22C17 22 22 17 22 12V4"/></svg>
+        </div>
+        <h3 style="font-size:1.15rem;margin-bottom:0.35rem;">Agriculture &amp; Farming Operations</h3>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--iot);margin-bottom:0.8rem;">Farms · Pack Houses · Smallholdings · Nurseries</div>
+        <p style="font-size:0.87rem;color:var(--txt-muted);line-height:1.65;margin-bottom:1rem;">
+          Farm operations span hectares — far beyond the reach of Wi-Fi and GSM in many areas.
+          Sigfox 0G's 50km range makes it the only practical IoT network for wide-area farm
+          monitoring without cellular infrastructure investment.
+        </p>
+        <p style="font-size:0.87rem;color:var(--txt-muted);line-height:1.65;margin-bottom:1rem;">
+          A single A-Eye dashboard monitors borehole levels, pack house cold rooms, livestock
+          enclosure access, dam levels, and irrigation pump status — across the entire farm.
+          Alerts reach the owner or manager on a cell phone before a problem becomes a crisis.
+          Reference opportunity: Pico Gro Farm Monitoring Phase 2+.
+        </p>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem;">
+          <span style="background:rgba(0,200,200,0.08);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--iot);">DS1</span>
+          <span style="background:rgba(0,200,200,0.08);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--iot);">TMST1</span>
+          <span style="background:rgba(0,200,200,0.08);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--iot);">MD1L</span>
+          <span style="background:rgba(0,200,200,0.08);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--iot);">P1</span>
+        </div>
+      </div>
+
+      <!-- Use Case 3: Construction -->
+      <div class="usecase-card">
+        <div class="usecase-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3 style="font-size:1.15rem;margin-bottom:0.35rem;">Construction Site Management</h3>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--iot);margin-bottom:0.8rem;">Developers · Site Managers · Health &amp; Safety Officers</div>
+        <p style="font-size:0.87rem;color:var(--txt-muted);line-height:1.65;margin-bottom:1rem;">
+          Construction sites are high-value, high-risk, and largely unmonitored between
+          working hours. Equipment theft, concrete curing failures, skip overflow, and
+          access control breaches are constant operational risks.
+        </p>
+        <p style="font-size:0.87rem;color:var(--txt-muted);line-height:1.65;margin-bottom:1rem;">
+          RAMAC sensors provide 24/7 visibility without site power or Wi-Fi. Monitor
+          concrete pour temperature to prevent structural failures. Track equipment GPS
+          location across the site or between sites. Log all gate access events.
+          All without a site manager physically present.
+        </p>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem;">
+          <span style="background:rgba(0,200,200,0.08);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--iot);">MD1L</span>
+          <span style="background:rgba(0,200,200,0.08);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--iot);">AT1L</span>
+          <span style="background:rgba(0,200,200,0.08);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--iot);">TMST1</span>
+          <span style="background:rgba(0,200,200,0.08);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--iot);">DS1</span>
+        </div>
+      </div>
+
+      <!-- Use Case 4: Commercial Property -->
+      <div class="usecase-card">
+        <div class="usecase-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3 style="font-size:1.15rem;margin-bottom:0.35rem;">Commercial &amp; Residential Estates</h3>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--iot);margin-bottom:0.8rem;">Office Parks · Estates · Body Corporates · Hospitality</div>
+        <p style="font-size:0.87rem;color:var(--txt-muted);line-height:1.65;margin-bottom:1rem;">
+          Estates and commercial property managers juggle water tanks, boreholes, backup
+          generators, access control, and utility sub-metering across dozens of units —
+          with minimal staff and rising utility costs.
+        </p>
+        <p style="font-size:0.87rem;color:var(--txt-muted);line-height:1.65;margin-bottom:1rem;">
+          A Smart Vision IoT deployment gives the estate manager a single A-Eye dashboard:
+          tank levels, diesel consumption, meter readings, generator runtime, and access
+          events — all on one screen. Utility costs are allocated per-unit accurately.
+          Operational intervention happens before residents notice a problem.
+          Reference opportunity: A-Eye Retirement Estate deployment.
+        </p>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem;">
+          <span style="background:rgba(0,200,200,0.08);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--iot);">DS1</span>
+          <span style="background:rgba(0,200,200,0.08);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--iot);">P1</span>
+          <span style="background:rgba(0,200,200,0.08);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--iot);">MD1L</span>
+          <span style="background:rgba(0,200,200,0.08);border:1px solid rgba(0,200,200,0.2);border-radius:5px;padding:0.2rem 0.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--iot);">AT1L</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PARTNERS
+     ================================================================ -->
+<section class="section-alt" id="partners">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <span class="label">Ecosystem</span>
+      <h2 class="section-heading" style="margin-top:0.5rem;">Our Partners</h2>
+    </div>
+    <div class="partner-grid">
+      <div class="partner-card">
+        <div class="partner-logo-wrap">
+          <img src="assets/images/g-matrix-logo.png" alt="G-Matrix Systems" loading="lazy" style="filter:brightness(1.2);">
+        </div>
+        <h4 style="font-size:1rem;margin-bottom:0.4rem;">G-Matrix Systems</h4>
+        <p style="font-size:0.82rem;color:var(--txt-muted);line-height:1.6;">
+          Hardware manufacturer and engineering partner for the RAMAC™ device family.
+          Certified Sigfox device partner.
+        </p>
+      </div>
+      <div class="partner-card">
+        <div class="partner-logo-wrap">
+          <!-- A-Eye logo placeholder -->
+          <div style="font-family:'Rajdhani',sans-serif;font-size:1.8rem;font-weight:700;color:var(--iot);letter-spacing:2px;">A-EYE</div>
+        </div>
+        <h4 style="font-size:1rem;margin-bottom:0.4rem;">A-Eye Monitoring</h4>
+        <p style="font-size:0.82rem;color:var(--txt-muted);line-height:1.6;">
+          AI-powered cloud monitoring platform. Real-time dashboards, predictive alerting,
+          and automated compliance reporting.
+        </p>
+      </div>
+      <div class="partner-card">
+        <div class="partner-logo-wrap">
+          <!-- Sigfox logo placeholder -->
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:1.1rem;font-weight:500;color:var(--iot);">SIGFOX 0G</div>
+        </div>
+        <h4 style="font-size:1rem;margin-bottom:0.4rem;">Sigfox South Africa</h4>
+        <p style="font-size:0.82rem;color:var(--txt-muted);line-height:1.6;">
+          Global 0G network operator providing ultra-narrowband connectivity across
+          South Africa. No SIM, no data plan required.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     CONTACT / ENQUIRY
+     ================================================================ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <span class="label">Get Started</span>
+        <h2 class="section-heading" style="margin-top:0.5rem;">Request a<br>Demo or Quote</h2>
+        <p style="color:var(--txt-muted);margin:1rem 0 2.5rem;line-height:1.7;font-size:0.92rem;">
+          Tell us about your monitoring challenge. We'll recommend the right RAMAC™ devices
+          and subscription tier, and set up a live demo on your site.
+        </p>
+        <!-- Contact details -->
+        <div style="display:flex;flex-direction:column;gap:1.2rem;">
+          <div style="display:flex;align-items:flex-start;gap:0.9rem;">
+            <div style="width:36px;height:36px;background:rgba(0,200,200,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--iot)" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:600;font-size:0.88rem;margin-bottom:0.2rem;">Email</div>
+              <a href="mailto:iot@smart-vision.co.za" style="color:var(--iot);font-size:0.85rem;text-decoration:none;">iot@smart-vision.co.za</a>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:0.9rem;">
+            <div style="width:36px;height:36px;background:rgba(0,200,200,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--iot)" stroke-width="1.8" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:600;font-size:0.88rem;margin-bottom:0.2rem;">Location</div>
+              <div style="color:var(--txt-muted);font-size:0.85rem;">Pretoria, Gauteng, South Africa</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:0.9rem;">
+            <div style="width:36px;height:36px;background:rgba(0,200,200,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--iot)" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:600;font-size:0.88rem;margin-bottom:0.2rem;">Main Website</div>
+              <a href="http://smart-vision.co.za" style="color:var(--iot);font-size:0.85rem;text-decoration:none;">smart-vision.co.za</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <form id="contact-form" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input class="form-input" type="text" placeholder="John Smith" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Company</label>
+              <input class="form-input" type="text" placeholder="Company Name">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input class="form-input" type="email" placeholder="john@company.co.za" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone</label>
+              <input class="form-input" type="tel" placeholder="+27 82 000 0000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Industry / Use Case</label>
+            <select class="form-select form-input">
+              <option value="">Select your industry...</option>
+              <option>Construction</option>
+              <option>Agriculture</option>
+              <option>Asset / Fleet Monitoring</option>
+              <option>Commercial Property</option>
+              <option>Cold Chain / Food Safety</option>
+              <option>Utilities / Sub-metering</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Approximate Number of Devices</label>
+            <select class="form-select form-input">
+              <option value="">Select range...</option>
+              <option>1–5 devices</option>
+              <option>6–20 devices</option>
+              <option>21–100 devices</option>
+              <option>100+ devices</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tell Us About Your Challenge</label>
+            <textarea class="form-textarea" placeholder="What are you trying to monitor? What problem are you trying to solve?"></textarea>
+          </div>
+          <button type="submit" class="form-submit">Submit Enquiry →</button>
+        </form>
+        <div class="form-success" id="form-success">
+          <div style="font-size:2rem;color:var(--iot);margin-bottom:1rem;">✓</div>
+          <h3 style="font-family:'Rajdhani',sans-serif;font-size:1.3rem;margin-bottom:0.5rem;">Enquiry Received</h3>
+          <p style="color:var(--txt-muted);font-size:0.88rem;">Our IoT team will contact you within one business day to discuss your requirements.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     FOOTER
+     ================================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img src="assets/logos/sv-iot-logo-white.jpg" alt="Smart Vision IoT" class="footer-logo">
+        <p class="footer-desc">
+          Smart Vision IoT — The Intelligent Pulse.<br>
+          RAMAC™ sensors · Sigfox 0G network · A-Eye cloud platform.
+        </p>
+        <p class="footer-desc" style="margin-top:0.75rem;font-style:italic;font-size:0.76rem;color:rgba(122,154,176,0.6);">
+          "For he looketh to the ends of the earth, and seeth under the whole heaven."
+          <br>— Job 28:24
+        </p>
+      </div>
+      <div>
+        <div class="footer-col-title">Products</div>
+        <ul class="footer-links">
+          <li><a href="#products">RAMAC™ MD1L</a></li>
+          <li><a href="#products">RAMAC™ AT1L / AT2</a></li>
+          <li><a href="#products">RAMAC™ DS1</a></li>
+          <li><a href="#products">RAMAC™ P1 / TMST1</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Smart Vision Group</div>
+        <ul class="footer-links">
+          <li><a href="http://smart-vision.co.za">Main Website</a></li>
+          <li><a href="http://smart-vision.co.za#solar">Solar Division</a></li>
+          <li><a href="http://smart-vision.co.za#smart-home">Smart Home</a></li>
+          <li><a href="http://smart-vision.co.za#consulting">Consulting</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copyright">
+        © 2026 Smart Vision (Pty) Ltd · Pretoria, South Africa
+      </span>
+      <span class="footer-scripture">
+        iot.smart-vision.co.za · A division of Smart Vision Group
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================================================================
+     JAVASCRIPT
+     ================================================================ -->
+<script>
+  /* ── NAV SCROLL ── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* ── MOBILE MENU ── */
+  function toggleMenu() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  }
+
+  /* ── FORM ── */
+  function submitForm(e) {
+    e.preventDefault();
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('form-success').classList.add('show');
+    /* TODO: wire to Cloudflare Worker before launch */
+  }
+
+  /* ── FADE-IN OBSERVER ── */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.product-card, .pricing-card, .usecase-card, .partner-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(18px)';
+    el.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
+    io.observe(el);
+  });
+</script>
+
+</body>
+</html>
